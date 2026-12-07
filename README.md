@@ -26,6 +26,15 @@ Instead of maximizing raw accuracy alone, this platform implements an end-to-end
 - **`REJECT_RECOMMENDATION`** — High-confidence high-risk case (`P(good) <= reject_threshold`, default `0.45`)
 - **`HUMAN_REVIEW`** — Uncertain gray-zone case deferred for human underwriting (`reject_threshold < P(good) < approve_threshold`)
 
+
+## 📊 Project Screenshot
+
+### Picture 1
+![SS1 1](./reports/Picture1.png)
+
+### Picture 2
+![SS2t 2](./reports/Picture2.png)
+
 ### Core Failure Modes Addressed
 | Failure Mode in Standard ML Pipelines | Platform Solution |
 |---|---|
