@@ -1,0 +1,6 @@
+policy_name,approve_threshold,reject_threshold,total_count,approve_count,reject_count,auto_decision_count,human_review_count,overall_coverage,human_review_rate,approve_rate,reject_rate,auto_decision_accuracy,auto_decision_precision,auto_decision_recall,auto_decision_f1,error_rate,false_approval_count,false_rejection_count,false_approval_rate,false_rejection_rate
+no_abstention_baseline,0.5,0.5,150,121,29,150,0,1.0,0.0,0.8067,0.1933,0.7733,0.7934,0.9143,0.8496,0.2267,25,9,0.1667,0.06
+conservative,0.88,0.25,150,42,4,46,104,0.3067,0.6933,0.28,0.0267,0.8913,0.9048,0.9744,0.9383,0.1087,4,1,0.087,0.0217
+balanced,0.8,0.35,150,63,11,74,76,0.4933,0.5067,0.42,0.0733,0.8649,0.8889,0.9492,0.918,0.1351,7,3,0.0946,0.0405
+quality_first,0.85,0.3,150,49,8,57,93,0.38,0.62,0.3267,0.0533,0.8596,0.898,0.9362,0.9167,0.1404,5,3,0.0877,0.0526
+high_coverage,0.7,0.45,150,89,27,116,34,0.7733,0.2267,0.5933,0.18,0.8103,0.8427,0.9036,0.8721,0.1897,14,8,0.1207,0.069

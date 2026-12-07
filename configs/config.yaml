@@ -1,0 +1,44 @@
+project:
+  name: "Underwriting Decision Safety Platform"
+  version: "0.1.0"
+  description: >
+    Educational ML engineering decision-support demonstration for calibrated
+    credit-risk classification and uncertainty-aware abstention.
+  random_seed: 42
+
+paths:
+  raw_data_file: "data/raw/german.data"
+  raw_doc_file: "data/raw/german.doc"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  monitoring_dir: "data/monitoring"
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+  eda_figures_dir: "reports/figures/eda"
+  calibration_figures_dir: "reports/figures/calibration"
+  decision_figures_dir: "reports/figures/decision"
+  explainability_figures_dir: "reports/figures/explainability"
+  fairness_figures_dir: "reports/figures/fairness"
+
+dataset:
+  name: "UCI Statlog (German Credit Data)"
+  source_url: "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data"
+  license: "CC BY 4.0 (UCI Machine Learning Repository)"
+  target_column: "credit_risk"
+  target_mapping:
+    1: "good"
+    2: "bad"
+  positive_class_label: 1
+  splits:
+    train_size: 0.70
+    val_size: 0.15
+    test_size: 0.15
+    stratify: true
+
+mlflow:
+  experiment_name: "underwriting-decision-safety"
+  tracking_uri: "mlruns"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"

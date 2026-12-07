@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Model Card — Underwriting Decision Safety Platform</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 2rem auto; max-width: 960px; line-height: 1.55; color: #1f2937; padding: 0 1rem; }
+    pre { white-space: pre-wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; font-family: inherit; }
+    .banner { background: #fef3c7; border-left: 4px solid #d97706; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="banner"><strong>Educational Decision-Support Demonstration:</strong> Generated automatically from verified pipeline artifacts.</div>
+  <pre># Model Card: Underwriting Decision Safety Platform
+
+&gt; **Educational Decision-Support Disclaimer:** Strictly an educational ML engineering demonstration built on a historical benchmark. Not intended for live lending decisions or legal compliance.
+
+## 1. Model Identity &amp; Provenance
+- **Model Version:** `0.1.0`
+- **Training / Selection Timestamp (UTC):** `2026-12-07T13:03:24.790715+00:00`
+- **Random Seed:** `42`
+- **Selected Model:** `logistic_regression`
+- **Hyperparameters:** `{&#x27;C&#x27;: 0.25, &#x27;class_weight&#x27;: None, &#x27;penalty&#x27;: &#x27;l2&#x27;, &#x27;solver&#x27;: &#x27;liblinear&#x27;}`
+- **Calibration Method:** `uncalibrated`
+- **Dataset:** Statlog (German Credit Data) ([UCI #144](https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data), `CC BY 4.0`)
+
+## 2. Features
+- **Raw Attributes:** `20` (checking_account_status, duration_months, credit_history, purpose, credit_amount, savings_account, employment_duration, installment_rate_pct, personal_status_sex, other_debtors_guarantors, present_residence_since, property, age_years, other_installment_plans, housing, existing_credits_count, job, dependents_count, telephone, foreign_worker)
+- **Engineered Features:** `5` (credit_per_month, log_credit_amount, credit_to_age_ratio, has_checking_account, has_savings_account)
+- **Total Transformed Features:** `66`
+
+## 3. Decision Thresholds (Recommended Policy)
+- **Reject Threshold:** `&lt;= 0.45` (`REJECT_RECOMMENDATION`)
+- **Approve Threshold:** `&gt;= 0.8` (`APPROVE_RECOMMENDATION`)
+- **Human Review Band:** strictly between reject and approve thresholds (`HUMAN_REVIEW`)
+
+## 4. Key Evaluation Metrics
+- **Validation (`n=150`):** ROC-AUC `0.7719`, PR-AUC `0.866`, Brier `0.1654`
+- **Held-Out Test (`n=150`):** ROC-AUC `0.8138`, PR-AUC `0.9137`, Brier `0.1575`, ECE `0.07164`
+- **Held-Out Test Locked Policy:** Coverage `0.72`, Human Review Rate `0.28`, Auto Accuracy `0.8333`, False Approval Rate `0.0556`
+
+## 5. Top Global SHAP Drivers
+- `duration_months` (Mean |SHAP| = `0.4000`)
+- `has_checking_account` (Mean |SHAP| = `0.3982`)
+- `log_credit_amount` (Mean |SHAP| = `0.2857`)
+- `credit_history_A34` (Mean |SHAP| = `0.2677`)
+- `installment_rate_pct` (Mean |SHAP| = `0.2127`)
+
+## 6. Known Limitations &amp; Ethical Considerations
+- Historical dataset (1994) denominated in Deutsche Marks (DM), not modern currency.
+- Small sample size (1,000 instances), limiting statistical power in rare subgroups.
+- Attribute 9 (&#x27;personal_status_sex&#x27;) conflates sex and marital status; code A95 (&#x27;female : single&#x27;) is documented in german.doc but has 0 observations in german.data.
+- Attribute 20 (&#x27;foreign_worker&#x27;) is heavily imbalanced (~96.3% A201 &#x27;yes&#x27;).
+- No timestamps exist, preventing true temporal out-of-time validation.
+- Dataset reflects historical institutional lending patterns rather than unbiased outcomes.
+- Binning sensitivity: ECE changes depending on bin count (e.g., 5 vs 10 vs 20) and uniform vs quantile bin edges.
+- Small-sample variance: With n=150 validation rows, extreme bins contain few observations, making bin frequencies noisy.
+- Calibration-sharpness blind spot: A constant predictor predicting base rate 0.70 achieves near-zero ECE while having zero discrimination (ROC-AUC=0.50); Brier Score and Log Loss must be evaluated alongside ECE.
+- Historical 1994 German Credit data reflects institutional biases of that era.
+- personal_status_sex conflates gender and marital status (and A95 female:single has 0 rows).
+- Validation split has n=150 rows, so rare subgroups (n &lt; 30) have high variance.
+- Satisfying any single mathematical fairness criterion (e.g., demographic parity vs equalized odds) cannot simultaneously satisfy all criteria when base rates differ.
+- Educational demonstration only: does NOT make real lending decisions or grant legal compliance.
+- Decision costs are hypothetical demonstration assumptions, not financial loss estimates.
+- SHAP attributions do not prove causality or constitute legally sufficient adverse-action notices.
+</pre>
+</body>
+</html>

@@ -1,0 +1,669 @@
+{
+  "generated_at_utc": "2026-12-07T12:42:58.047209+00:00",
+  "n_rows": 1000,
+  "n_columns": 22,
+  "dtypes": {
+    "checking_account_status": "object",
+    "duration_months": "int64",
+    "credit_history": "object",
+    "purpose": "object",
+    "credit_amount": "int64",
+    "savings_account": "object",
+    "employment_duration": "object",
+    "installment_rate_pct": "int64",
+    "personal_status_sex": "object",
+    "other_debtors_guarantors": "object",
+    "present_residence_since": "int64",
+    "property": "object",
+    "age_years": "int64",
+    "other_installment_plans": "object",
+    "housing": "object",
+    "existing_credits_count": "int64",
+    "job": "object",
+    "dependents_count": "int64",
+    "telephone": "object",
+    "foreign_worker": "object",
+    "credit_risk": "object",
+    "credit_risk_binary": "int64"
+  },
+  "missing_counts": {
+    "checking_account_status": 0,
+    "duration_months": 0,
+    "credit_history": 0,
+    "purpose": 0,
+    "credit_amount": 0,
+    "savings_account": 0,
+    "employment_duration": 0,
+    "installment_rate_pct": 0,
+    "personal_status_sex": 0,
+    "other_debtors_guarantors": 0,
+    "present_residence_since": 0,
+    "property": 0,
+    "age_years": 0,
+    "other_installment_plans": 0,
+    "housing": 0,
+    "existing_credits_count": 0,
+    "job": 0,
+    "dependents_count": 0,
+    "telephone": 0,
+    "foreign_worker": 0,
+    "credit_risk": 0,
+    "credit_risk_binary": 0
+  },
+  "duplicate_rows": 0,
+  "target_counts": {
+    "good": 700,
+    "bad": 300
+  },
+  "target_proportions": {
+    "good": 0.7,
+    "bad": 0.3
+  },
+  "imbalance_ratio_good_to_bad": 2.3333,
+  "numerical_stats": {
+    "duration_months": {
+      "mean": 20.903,
+      "median": 18.0,
+      "std": 12.0588,
+      "min": 4.0,
+      "q1": 12.0,
+      "q3": 24.0,
+      "max": 72.0,
+      "skewness": 1.0942
+    },
+    "credit_amount": {
+      "mean": 3271.258,
+      "median": 2319.5,
+      "std": 2822.7369,
+      "min": 250.0,
+      "q1": 1365.5,
+      "q3": 3972.25,
+      "max": 18424.0,
+      "skewness": 1.9496
+    },
+    "installment_rate_pct": {
+      "mean": 2.973,
+      "median": 3.0,
+      "std": 1.1187,
+      "min": 1.0,
+      "q1": 2.0,
+      "q3": 4.0,
+      "max": 4.0,
+      "skewness": -0.5313
+    },
+    "present_residence_since": {
+      "mean": 2.845,
+      "median": 3.0,
+      "std": 1.1037,
+      "min": 1.0,
+      "q1": 2.0,
+      "q3": 4.0,
+      "max": 4.0,
+      "skewness": -0.2726
+    },
+    "age_years": {
+      "mean": 35.546,
+      "median": 33.0,
+      "std": 11.3755,
+      "min": 19.0,
+      "q1": 27.0,
+      "q3": 42.0,
+      "max": 75.0,
+      "skewness": 1.0207
+    },
+    "existing_credits_count": {
+      "mean": 1.407,
+      "median": 1.0,
+      "std": 0.5777,
+      "min": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "max": 4.0,
+      "skewness": 1.2726
+    },
+    "dependents_count": {
+      "mean": 1.155,
+      "median": 1.0,
+      "std": 0.3621,
+      "min": 1.0,
+      "q1": 1.0,
+      "q3": 1.0,
+      "max": 2.0,
+      "skewness": 1.9094
+    }
+  },
+  "iqr_outliers": {
+    "duration_months": {
+      "count": 70.0,
+      "pct": 7.0,
+      "lower_fence": -6.0,
+      "upper_fence": 42.0
+    },
+    "credit_amount": {
+      "count": 72.0,
+      "pct": 7.2,
+      "lower_fence": -2544.62,
+      "upper_fence": 7882.38
+    },
+    "installment_rate_pct": {
+      "count": 0.0,
+      "pct": 0.0,
+      "lower_fence": -1.0,
+      "upper_fence": 7.0
+    },
+    "present_residence_since": {
+      "count": 0.0,
+      "pct": 0.0,
+      "lower_fence": -1.0,
+      "upper_fence": 7.0
+    },
+    "age_years": {
+      "count": 23.0,
+      "pct": 2.3,
+      "lower_fence": 4.5,
+      "upper_fence": 64.5
+    },
+    "existing_credits_count": {
+      "count": 6.0,
+      "pct": 0.6,
+      "lower_fence": -0.5,
+      "upper_fence": 3.5
+    },
+    "dependents_count": {
+      "count": 0.0,
+      "pct": 0.0,
+      "lower_fence": 1.0,
+      "upper_fence": 1.0
+    }
+  },
+  "numerical_target_comparison": {
+    "duration_months": {
+      "good_mean": 19.2071,
+      "bad_mean": 24.86,
+      "good_median": 18.0,
+      "bad_median": 24.0,
+      "mann_whitney_p": 0.0
+    },
+    "credit_amount": {
+      "good_mean": 2985.4571,
+      "bad_mean": 3938.1267,
+      "good_median": 2244.0,
+      "bad_median": 2574.5,
+      "mann_whitney_p": 0.005918
+    },
+    "installment_rate_pct": {
+      "good_mean": 2.92,
+      "bad_mean": 3.0967,
+      "good_median": 3.0,
+      "bad_median": 4.0,
+      "mann_whitney_p": 0.01986
+    },
+    "present_residence_since": {
+      "good_mean": 2.8429,
+      "bad_mean": 2.85,
+      "good_median": 3.0,
+      "bad_median": 3.0,
+      "mann_whitney_p": 0.935782
+    },
+    "age_years": {
+      "good_mean": 36.2243,
+      "bad_mean": 33.9633,
+      "good_median": 34.0,
+      "bad_median": 31.0,
+      "mann_whitney_p": 0.000391
+    },
+    "existing_credits_count": {
+      "good_mean": 1.4243,
+      "bad_mean": 1.3667,
+      "good_median": 1.0,
+      "bad_median": 1.0,
+      "mann_whitney_p": 0.134819
+    },
+    "dependents_count": {
+      "good_mean": 1.1557,
+      "bad_mean": 1.1533,
+      "good_median": 1.0,
+      "bad_median": 1.0,
+      "mann_whitney_p": 0.924236
+    }
+  },
+  "categorical_target_associations": [
+    {
+      "feature": "checking_account_status",
+      "n_unique": 4,
+      "cramers_v": 0.3476,
+      "chi2_p_value": 0.0,
+      "categories": [
+        {
+          "code": "A11",
+          "label": "< 0 DM",
+          "count": 274,
+          "bad_rate": 0.4927
+        },
+        {
+          "code": "A12",
+          "label": "0 <= ... < 200 DM",
+          "count": 269,
+          "bad_rate": 0.3903
+        },
+        {
+          "code": "A13",
+          "label": ">= 200 DM / salary >= 1 year",
+          "count": 63,
+          "bad_rate": 0.2222
+        },
+        {
+          "code": "A14",
+          "label": "no checking account",
+          "count": 394,
+          "bad_rate": 0.1168
+        }
+      ]
+    },
+    {
+      "feature": "credit_history",
+      "n_unique": 5,
+      "cramers_v": 0.2403,
+      "chi2_p_value": 0.0,
+      "categories": [
+        {
+          "code": "A30",
+          "label": "no credits taken / all paid duly",
+          "count": 40,
+          "bad_rate": 0.625
+        },
+        {
+          "code": "A31",
+          "label": "all credits at this bank paid duly",
+          "count": 49,
+          "bad_rate": 0.5714
+        },
+        {
+          "code": "A32",
+          "label": "existing credits paid duly till now",
+          "count": 530,
+          "bad_rate": 0.3189
+        },
+        {
+          "code": "A33",
+          "label": "delay in paying off in the past",
+          "count": 88,
+          "bad_rate": 0.3182
+        },
+        {
+          "code": "A34",
+          "label": "critical account / other credits existing",
+          "count": 293,
+          "bad_rate": 0.1706
+        }
+      ]
+    },
+    {
+      "feature": "savings_account",
+      "n_unique": 5,
+      "cramers_v": 0.1792,
+      "chi2_p_value": 0.0,
+      "categories": [
+        {
+          "code": "A61",
+          "label": "< 100 DM",
+          "count": 603,
+          "bad_rate": 0.3599
+        },
+        {
+          "code": "A62",
+          "label": "100 <= ... < 500 DM",
+          "count": 103,
+          "bad_rate": 0.3301
+        },
+        {
+          "code": "A63",
+          "label": "500 <= ... < 1000 DM",
+          "count": 63,
+          "bad_rate": 0.1746
+        },
+        {
+          "code": "A64",
+          "label": ">= 1000 DM",
+          "count": 48,
+          "bad_rate": 0.125
+        },
+        {
+          "code": "A65",
+          "label": "unknown / no savings account",
+          "count": 183,
+          "bad_rate": 0.1749
+        }
+      ]
+    },
+    {
+      "feature": "purpose",
+      "n_unique": 10,
+      "cramers_v": 0.1561,
+      "chi2_p_value": 0.000116,
+      "categories": [
+        {
+          "code": "A40",
+          "label": "car (new)",
+          "count": 234,
+          "bad_rate": 0.3803
+        },
+        {
+          "code": "A41",
+          "label": "car (used)",
+          "count": 103,
+          "bad_rate": 0.165
+        },
+        {
+          "code": "A410",
+          "label": "others",
+          "count": 12,
+          "bad_rate": 0.4167
+        },
+        {
+          "code": "A42",
+          "label": "furniture/equipment",
+          "count": 181,
+          "bad_rate": 0.3204
+        },
+        {
+          "code": "A43",
+          "label": "radio/television",
+          "count": 280,
+          "bad_rate": 0.2214
+        },
+        {
+          "code": "A44",
+          "label": "domestic appliances",
+          "count": 12,
+          "bad_rate": 0.3333
+        },
+        {
+          "code": "A45",
+          "label": "repairs",
+          "count": 22,
+          "bad_rate": 0.3636
+        },
+        {
+          "code": "A46",
+          "label": "education",
+          "count": 50,
+          "bad_rate": 0.44
+        },
+        {
+          "code": "A48",
+          "label": "retraining",
+          "count": 9,
+          "bad_rate": 0.1111
+        },
+        {
+          "code": "A49",
+          "label": "business",
+          "count": 97,
+          "bad_rate": 0.3505
+        }
+      ]
+    },
+    {
+      "feature": "property",
+      "n_unique": 4,
+      "cramers_v": 0.144,
+      "chi2_p_value": 0.000029,
+      "categories": [
+        {
+          "code": "A121",
+          "label": "real estate",
+          "count": 282,
+          "bad_rate": 0.2128
+        },
+        {
+          "code": "A122",
+          "label": "building society savings / life insurance",
+          "count": 232,
+          "bad_rate": 0.306
+        },
+        {
+          "code": "A123",
+          "label": "car or other (not in Attribute 6)",
+          "count": 332,
+          "bad_rate": 0.3072
+        },
+        {
+          "code": "A124",
+          "label": "unknown / no property",
+          "count": 154,
+          "bad_rate": 0.4351
+        }
+      ]
+    },
+    {
+      "feature": "housing",
+      "n_unique": 3,
+      "cramers_v": 0.1273,
+      "chi2_p_value": 0.000112,
+      "categories": [
+        {
+          "code": "A151",
+          "label": "rent",
+          "count": 179,
+          "bad_rate": 0.3911
+        },
+        {
+          "code": "A152",
+          "label": "own",
+          "count": 713,
+          "bad_rate": 0.2609
+        },
+        {
+          "code": "A153",
+          "label": "for free",
+          "count": 108,
+          "bad_rate": 0.4074
+        }
+      ]
+    },
+    {
+      "feature": "employment_duration",
+      "n_unique": 5,
+      "cramers_v": 0.1199,
+      "chi2_p_value": 0.001045,
+      "categories": [
+        {
+          "code": "A71",
+          "label": "unemployed",
+          "count": 62,
+          "bad_rate": 0.371
+        },
+        {
+          "code": "A72",
+          "label": "< 1 year",
+          "count": 172,
+          "bad_rate": 0.407
+        },
+        {
+          "code": "A73",
+          "label": "1 <= ... < 4 years",
+          "count": 339,
+          "bad_rate": 0.3068
+        },
+        {
+          "code": "A74",
+          "label": "4 <= ... < 7 years",
+          "count": 174,
+          "bad_rate": 0.2241
+        },
+        {
+          "code": "A75",
+          "label": ">= 7 years",
+          "count": 253,
+          "bad_rate": 0.253
+        }
+      ]
+    },
+    {
+      "feature": "other_installment_plans",
+      "n_unique": 3,
+      "cramers_v": 0.1042,
+      "chi2_p_value": 0.001629,
+      "categories": [
+        {
+          "code": "A141",
+          "label": "bank",
+          "count": 139,
+          "bad_rate": 0.4101
+        },
+        {
+          "code": "A142",
+          "label": "stores",
+          "count": 47,
+          "bad_rate": 0.4043
+        },
+        {
+          "code": "A143",
+          "label": "none",
+          "count": 814,
+          "bad_rate": 0.2752
+        }
+      ]
+    },
+    {
+      "feature": "personal_status_sex",
+      "n_unique": 4,
+      "cramers_v": 0.0813,
+      "chi2_p_value": 0.022238,
+      "categories": [
+        {
+          "code": "A91",
+          "label": "male : divorced/separated",
+          "count": 50,
+          "bad_rate": 0.4
+        },
+        {
+          "code": "A92",
+          "label": "female : divorced/separated/married",
+          "count": 310,
+          "bad_rate": 0.3516
+        },
+        {
+          "code": "A93",
+          "label": "male : single",
+          "count": 548,
+          "bad_rate": 0.2664
+        },
+        {
+          "code": "A94",
+          "label": "male : married/widowed",
+          "count": 92,
+          "bad_rate": 0.2717
+        }
+      ]
+    },
+    {
+      "feature": "foreign_worker",
+      "n_unique": 2,
+      "cramers_v": 0.0695,
+      "chi2_p_value": 0.015831,
+      "categories": [
+        {
+          "code": "A201",
+          "label": "yes",
+          "count": 963,
+          "bad_rate": 0.3074
+        },
+        {
+          "code": "A202",
+          "label": "no",
+          "count": 37,
+          "bad_rate": 0.1081
+        }
+      ]
+    },
+    {
+      "feature": "other_debtors_guarantors",
+      "n_unique": 3,
+      "cramers_v": 0.0682,
+      "chi2_p_value": 0.036056,
+      "categories": [
+        {
+          "code": "A101",
+          "label": "none",
+          "count": 907,
+          "bad_rate": 0.2999
+        },
+        {
+          "code": "A102",
+          "label": "co-applicant",
+          "count": 41,
+          "bad_rate": 0.439
+        },
+        {
+          "code": "A103",
+          "label": "guarantor",
+          "count": 52,
+          "bad_rate": 0.1923
+        }
+      ]
+    },
+    {
+      "feature": "telephone",
+      "n_unique": 2,
+      "cramers_v": 0.0131,
+      "chi2_p_value": 0.278876,
+      "categories": [
+        {
+          "code": "A191",
+          "label": "none",
+          "count": 596,
+          "bad_rate": 0.3138
+        },
+        {
+          "code": "A192",
+          "label": "yes, registered under customer's name",
+          "count": 404,
+          "bad_rate": 0.2797
+        }
+      ]
+    },
+    {
+      "feature": "job",
+      "n_unique": 4,
+      "cramers_v": 0.0,
+      "chi2_p_value": 0.596582,
+      "categories": [
+        {
+          "code": "A171",
+          "label": "unemployed / unskilled - non-resident",
+          "count": 22,
+          "bad_rate": 0.3182
+        },
+        {
+          "code": "A172",
+          "label": "unskilled - resident",
+          "count": 200,
+          "bad_rate": 0.28
+        },
+        {
+          "code": "A173",
+          "label": "skilled employee / official",
+          "count": 630,
+          "bad_rate": 0.2952
+        },
+        {
+          "code": "A174",
+          "label": "management / self-employed / highly qualified",
+          "count": 148,
+          "bad_rate": 0.3446
+        }
+      ]
+    }
+  ],
+  "correlation_with_binary_target": {
+    "duration_months": -0.2149,
+    "credit_amount": -0.1547,
+    "installment_rate_pct": -0.0724,
+    "present_residence_since": -0.003,
+    "age_years": 0.0911,
+    "existing_credits_count": 0.0457,
+    "dependents_count": 0.003
+  }
+}

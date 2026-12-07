@@ -1,0 +1,238 @@
+{
+  "dataset_name": "Statlog (German Credit Data)",
+  "provenance": {
+    "title": "Statlog (German Credit Data)",
+    "source": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data",
+    "uci_dataset_id": 144,
+    "donor": "Prof. Dr. Hans Hofmann, Institut für Statistik und Ökonometrie, Universität Hamburg",
+    "license": "CC BY 4.0",
+    "num_instances": 1000,
+    "num_features": 20,
+    "num_numerical_features": 7,
+    "num_categorical_features": 13,
+    "target_column": "credit_risk",
+    "raw_target_mapping": {
+      "1": "good",
+      "2": "bad"
+    },
+    "binary_target_mapping": {
+      "good": 1,
+      "bad": 0
+    },
+    "documented_cost_matrix": {
+      "description": "Relative cost asymmetry from original german.doc (1=Good, 2=Bad).",
+      "false_positive_cost_bad_predicted_good": 5,
+      "false_negative_cost_good_predicted_bad": 1
+    },
+    "intended_use": "Historical credit-risk classification benchmark for educational decision-safety demonstration only. Does NOT represent modern loan approval decisions.",
+    "limitations_and_biases": [
+      "Historical dataset (1994) denominated in Deutsche Marks (DM), not modern currency.",
+      "Small sample size (1,000 instances), limiting statistical power in rare subgroups.",
+      "Attribute 9 ('personal_status_sex') conflates sex and marital status; code A95 ('female : single') is documented in german.doc but has 0 observations in german.data.",
+      "Attribute 20 ('foreign_worker') is heavily imbalanced (~96.3% A201 'yes').",
+      "No timestamps exist, preventing true temporal out-of-time validation.",
+      "Dataset reflects historical institutional lending patterns rather than unbiased outcomes."
+    ]
+  },
+  "raw_file_sha256": "b21f3d81db8071257d5ff1deaeba1fd4303b62712e6fcc9715c7a86202cb5871",
+  "generated_at_utc": "2026-12-07T12:39:33.550123+00:00",
+  "n_rows": 1000,
+  "n_columns": 21,
+  "feature_columns": [
+    "checking_account_status",
+    "duration_months",
+    "credit_history",
+    "purpose",
+    "credit_amount",
+    "savings_account",
+    "employment_duration",
+    "installment_rate_pct",
+    "personal_status_sex",
+    "other_debtors_guarantors",
+    "present_residence_since",
+    "property",
+    "age_years",
+    "other_installment_plans",
+    "housing",
+    "existing_credits_count",
+    "job",
+    "dependents_count",
+    "telephone",
+    "foreign_worker"
+  ],
+  "target_column": "credit_risk",
+  "missing_values_total": 0,
+  "missing_by_column": {
+    "checking_account_status": 0,
+    "duration_months": 0,
+    "credit_history": 0,
+    "purpose": 0,
+    "credit_amount": 0,
+    "savings_account": 0,
+    "employment_duration": 0,
+    "installment_rate_pct": 0,
+    "personal_status_sex": 0,
+    "other_debtors_guarantors": 0,
+    "present_residence_since": 0,
+    "property": 0,
+    "age_years": 0,
+    "other_installment_plans": 0,
+    "housing": 0,
+    "existing_credits_count": 0,
+    "job": 0,
+    "dependents_count": 0,
+    "telephone": 0,
+    "foreign_worker": 0,
+    "credit_risk": 0
+  },
+  "duplicate_rows_count": 0,
+  "duplicate_feature_rows_count": 0,
+  "invalid_numerical_counts": {
+    "duration_months": 0,
+    "credit_amount": 0,
+    "installment_rate_pct": 0,
+    "present_residence_since": 0,
+    "age_years": 0,
+    "existing_credits_count": 0,
+    "dependents_count": 0
+  },
+  "numerical_summary": {
+    "duration_months": {
+      "min": 4.0,
+      "max": 72.0,
+      "mean": 20.903,
+      "median": 18.0,
+      "std": 12.0588
+    },
+    "credit_amount": {
+      "min": 250.0,
+      "max": 18424.0,
+      "mean": 3271.258,
+      "median": 2319.5,
+      "std": 2822.7369
+    },
+    "installment_rate_pct": {
+      "min": 1.0,
+      "max": 4.0,
+      "mean": 2.973,
+      "median": 3.0,
+      "std": 1.1187
+    },
+    "present_residence_since": {
+      "min": 1.0,
+      "max": 4.0,
+      "mean": 2.845,
+      "median": 3.0,
+      "std": 1.1037
+    },
+    "age_years": {
+      "min": 19.0,
+      "max": 75.0,
+      "mean": 35.546,
+      "median": 33.0,
+      "std": 11.3755
+    },
+    "existing_credits_count": {
+      "min": 1.0,
+      "max": 4.0,
+      "mean": 1.407,
+      "median": 1.0,
+      "std": 0.5777
+    },
+    "dependents_count": {
+      "min": 1.0,
+      "max": 2.0,
+      "mean": 1.155,
+      "median": 1.0,
+      "std": 0.3621
+    }
+  },
+  "iqr_outlier_counts": {
+    "duration_months": 70,
+    "credit_amount": 72,
+    "installment_rate_pct": 0,
+    "present_residence_since": 0,
+    "age_years": 23,
+    "existing_credits_count": 6,
+    "dependents_count": 0
+  },
+  "unexpected_categorical_values": {
+    "checking_account_status": [],
+    "credit_history": [],
+    "purpose": [],
+    "savings_account": [],
+    "employment_duration": [],
+    "personal_status_sex": [],
+    "other_debtors_guarantors": [],
+    "property": [],
+    "other_installment_plans": [],
+    "housing": [],
+    "job": [],
+    "telephone": [],
+    "foreign_worker": []
+  },
+  "target_distribution": {
+    "good": 700,
+    "bad": 300
+  },
+  "target_proportions": {
+    "good": 0.7,
+    "bad": 0.3
+  },
+  "is_valid": true,
+  "issues": [
+    {
+      "severity": "info",
+      "column": "duration_months",
+      "message": "Numerical column 'duration_months' has 70 Tukey IQR outlier(s).",
+      "details": {
+        "iqr_outlier_count": 70
+      }
+    },
+    {
+      "severity": "info",
+      "column": "credit_amount",
+      "message": "Numerical column 'credit_amount' has 72 Tukey IQR outlier(s).",
+      "details": {
+        "iqr_outlier_count": 72
+      }
+    },
+    {
+      "severity": "info",
+      "column": "age_years",
+      "message": "Numerical column 'age_years' has 23 Tukey IQR outlier(s).",
+      "details": {
+        "iqr_outlier_count": 23
+      }
+    },
+    {
+      "severity": "info",
+      "column": "existing_credits_count",
+      "message": "Numerical column 'existing_credits_count' has 6 Tukey IQR outlier(s).",
+      "details": {
+        "iqr_outlier_count": 6
+      }
+    },
+    {
+      "severity": "info",
+      "column": "purpose",
+      "message": "Documented code(s) for 'purpose' not observed in data: ['A47']",
+      "details": {
+        "absent_documented_codes": [
+          "A47"
+        ]
+      }
+    },
+    {
+      "severity": "info",
+      "column": "personal_status_sex",
+      "message": "Documented code(s) for 'personal_status_sex' not observed in data: ['A95']",
+      "details": {
+        "absent_documented_codes": [
+          "A95"
+        ]
+      }
+    }
+  ]
+}

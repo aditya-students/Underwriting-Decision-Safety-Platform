@@ -1,0 +1,307 @@
+{
+  "generated_at_utc": "2026-12-07T13:22:48.987626+00:00",
+  "primary_model": "logistic_regression",
+  "explainer_type": "LinearExplainer",
+  "evaluation_split": "validation_only",
+  "test_set_untouched": true,
+  "disclaimer": "SHAP values quantify feature contributions to this statistical model's output. They do NOT prove causality and are NOT a legally sufficient adverse-action notice.",
+  "top_15_global_features": [
+    {
+      "feature": "duration_months",
+      "mean_abs_shap": 0.3999738042880336,
+      "mean_shap": -0.027636740737358785,
+      "rank": 1
+    },
+    {
+      "feature": "has_checking_account",
+      "mean_abs_shap": 0.3982324188529185,
+      "mean_shap": -0.05476243383565971,
+      "rank": 2
+    },
+    {
+      "feature": "log_credit_amount",
+      "mean_abs_shap": 0.28572411532215386,
+      "mean_shap": 0.07961695709497539,
+      "rank": 3
+    },
+    {
+      "feature": "credit_history_A34",
+      "mean_abs_shap": 0.26772913934523607,
+      "mean_shap": -0.06529979008420404,
+      "rank": 4
+    },
+    {
+      "feature": "installment_rate_pct",
+      "mean_abs_shap": 0.21274773100147826,
+      "mean_shap": 0.052205469915949695,
+      "rank": 5
+    },
+    {
+      "feature": "savings_account_A61",
+      "mean_abs_shap": 0.1886205530963135,
+      "mean_shap": 0.04490965549912216,
+      "rank": 6
+    },
+    {
+      "feature": "purpose_A43",
+      "mean_abs_shap": 0.17519190584113215,
+      "mean_shap": 0.004059126641360764,
+      "rank": 7
+    },
+    {
+      "feature": "purpose_A41",
+      "mean_abs_shap": 0.16539338954437077,
+      "mean_shap": 0.021096095605149325,
+      "rank": 8
+    },
+    {
+      "feature": "checking_account_status_A11",
+      "mean_abs_shap": 0.15718347829991533,
+      "mean_shap": 0.005856314392694333,
+      "rank": 9
+    },
+    {
+      "feature": "purpose_A40",
+      "mean_abs_shap": 0.15576469609907329,
+      "mean_shap": -0.016403190406389368,
+      "rank": 10
+    },
+    {
+      "feature": "other_installment_plans_A143",
+      "mean_abs_shap": 0.1493578063186834,
+      "mean_shap": -0.02018348734036256,
+      "rank": 11
+    },
+    {
+      "feature": "credit_per_month",
+      "mean_abs_shap": 0.14460237184056052,
+      "mean_shap": -0.045990869927835666,
+      "rank": 12
+    },
+    {
+      "feature": "checking_account_status_A14",
+      "mean_abs_shap": 0.1438759407295365,
+      "mean_shap": -0.01978492034234542,
+      "rank": 13
+    },
+    {
+      "feature": "telephone_A192",
+      "mean_abs_shap": 0.1384747807744843,
+      "mean_shap": 0.0028969619408887905,
+      "rank": 14
+    },
+    {
+      "feature": "age_years",
+      "mean_abs_shap": 0.13725152256135292,
+      "mean_shap": -0.004522180903725056,
+      "rank": 15
+    }
+  ],
+  "local_example": {
+    "model_name": "logistic_regression",
+    "explainer_type": "LinearExplainer",
+    "predicted_prob_good": 0.544803,
+    "base_value": 1.366882,
+    "top_positive_contributors": [
+      {
+        "feature": "has_savings_account",
+        "transformed_value": -2.1448,
+        "shap_value": 0.338123,
+        "abs_shap_value": 0.338123
+      },
+      {
+        "feature": "savings_account_A61",
+        "transformed_value": 0.0,
+        "shap_value": 0.269458,
+        "abs_shap_value": 0.269458
+      },
+      {
+        "feature": "duration_months",
+        "transformed_value": -0.4926,
+        "shap_value": 0.211786,
+        "abs_shap_value": 0.211786
+      },
+      {
+        "feature": "property_A123",
+        "transformed_value": 1.0,
+        "shap_value": 0.125045,
+        "abs_shap_value": 0.125045
+      },
+      {
+        "feature": "credit_per_month",
+        "transformed_value": -0.4962,
+        "shap_value": 0.11983,
+        "abs_shap_value": 0.11983
+      },
+      {
+        "feature": "credit_amount",
+        "transformed_value": -0.6986,
+        "shap_value": 0.093917,
+        "abs_shap_value": 0.093917
+      },
+      {
+        "feature": "savings_account_A65",
+        "transformed_value": 1.0,
+        "shap_value": 0.0888,
+        "abs_shap_value": 0.0888
+      },
+      {
+        "feature": "purpose_A40",
+        "transformed_value": 0.0,
+        "shap_value": 0.088577,
+        "abs_shap_value": 0.088577
+      },
+      {
+        "feature": "other_installment_plans_A143",
+        "transformed_value": 1.0,
+        "shap_value": 0.080734,
+        "abs_shap_value": 0.080734
+      },
+      {
+        "feature": "credit_to_age_ratio",
+        "transformed_value": -0.4988,
+        "shap_value": 0.071938,
+        "abs_shap_value": 0.071938
+      }
+    ],
+    "top_negative_contributors": [
+      {
+        "feature": "has_checking_account",
+        "transformed_value": 0.802,
+        "shap_value": -0.361432,
+        "abs_shap_value": 0.361432
+      },
+      {
+        "feature": "checking_account_status_A11",
+        "transformed_value": 1.0,
+        "shap_value": -0.33381,
+        "abs_shap_value": 0.33381
+      },
+      {
+        "feature": "log_credit_amount",
+        "transformed_value": -0.809,
+        "shap_value": -0.22023,
+        "abs_shap_value": 0.22023
+      },
+      {
+        "feature": "credit_history_A34",
+        "transformed_value": 0.0,
+        "shap_value": -0.209892,
+        "abs_shap_value": 0.209892
+      },
+      {
+        "feature": "installment_rate_pct",
+        "transformed_value": 0.9099,
+        "shap_value": -0.194204,
+        "abs_shap_value": 0.194204
+      },
+      {
+        "feature": "age_years",
+        "transformed_value": -1.015,
+        "shap_value": -0.16694,
+        "abs_shap_value": 0.16694
+      },
+      {
+        "feature": "personal_status_sex_A93",
+        "transformed_value": 0.0,
+        "shap_value": -0.162824,
+        "abs_shap_value": 0.162824
+      },
+      {
+        "feature": "housing_A152",
+        "transformed_value": 0.0,
+        "shap_value": -0.161755,
+        "abs_shap_value": 0.161755
+      },
+      {
+        "feature": "housing_A151",
+        "transformed_value": 1.0,
+        "shap_value": -0.146101,
+        "abs_shap_value": 0.146101
+      },
+      {
+        "feature": "checking_account_status_A14",
+        "transformed_value": 0.0,
+        "shap_value": -0.13058,
+        "abs_shap_value": 0.13058
+      }
+    ],
+    "top_contributions": [
+      {
+        "feature": "has_checking_account",
+        "transformed_value": 0.802,
+        "shap_value": -0.361432,
+        "abs_shap_value": 0.361432
+      },
+      {
+        "feature": "has_savings_account",
+        "transformed_value": -2.1448,
+        "shap_value": 0.338123,
+        "abs_shap_value": 0.338123
+      },
+      {
+        "feature": "checking_account_status_A11",
+        "transformed_value": 1.0,
+        "shap_value": -0.33381,
+        "abs_shap_value": 0.33381
+      },
+      {
+        "feature": "savings_account_A61",
+        "transformed_value": 0.0,
+        "shap_value": 0.269458,
+        "abs_shap_value": 0.269458
+      },
+      {
+        "feature": "log_credit_amount",
+        "transformed_value": -0.809,
+        "shap_value": -0.22023,
+        "abs_shap_value": 0.22023
+      },
+      {
+        "feature": "duration_months",
+        "transformed_value": -0.4926,
+        "shap_value": 0.211786,
+        "abs_shap_value": 0.211786
+      },
+      {
+        "feature": "credit_history_A34",
+        "transformed_value": 0.0,
+        "shap_value": -0.209892,
+        "abs_shap_value": 0.209892
+      },
+      {
+        "feature": "installment_rate_pct",
+        "transformed_value": 0.9099,
+        "shap_value": -0.194204,
+        "abs_shap_value": 0.194204
+      },
+      {
+        "feature": "age_years",
+        "transformed_value": -1.015,
+        "shap_value": -0.16694,
+        "abs_shap_value": 0.16694
+      },
+      {
+        "feature": "personal_status_sex_A93",
+        "transformed_value": 0.0,
+        "shap_value": -0.162824,
+        "abs_shap_value": 0.162824
+      }
+    ],
+    "disclaimer": "SHAP values quantify feature contributions to this statistical model's output. They do NOT prove causality and are NOT a legally sufficient adverse-action notice.",
+    "validation_row_index": 25
+  },
+  "models_compared": [
+    "logistic_regression",
+    "random_forest",
+    "xgboost"
+  ],
+  "figures": [
+    "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\figures\\explainability\\shap_summary_beeswarm.png",
+    "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\figures\\explainability\\shap_global_bar.png",
+    "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\figures\\explainability\\shap_global_bar.html",
+    "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\figures\\explainability\\shap_local_explanation.png",
+    "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\figures\\explainability\\shap_local_explanation.html",
+    "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\figures\\explainability\\shap_model_comparison.png"
+  ]
+}

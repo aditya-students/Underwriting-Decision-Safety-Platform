@@ -1,0 +1,245 @@
+{
+  "generated_at_utc": "2026-12-07T16:35:21.437211+00:00",
+  "monitoring_mode": "offline_batch",
+  "disclaimer": "Offline batch monitoring compares a static reference dataset against discrete incoming batches. It is NOT real-time streaming telemetry and never auto-retrains or replaces models.",
+  "batch_name": "held_out_test_batch",
+  "reference_rows": 700,
+  "current_rows": 150,
+  "dataset_drift_detected": false,
+  "n_drifted_features": 2,
+  "drift_share": 0.0952,
+  "prediction_drift_ks_stat": 0.0767,
+  "prediction_drift_p_value": 0.4408,
+  "prediction_drift_score": 0.0767,
+  "prediction_drift_detected": false,
+  "current_human_review_rate": 0.28,
+  "data_quality": {
+    "current_rows": 150,
+    "missing_values_total": 0,
+    "duplicate_feature_rows": 0,
+    "schema_valid": true,
+    "invalid_numerical_counts": {
+      "duration_months": 0,
+      "credit_amount": 0,
+      "installment_rate_pct": 0,
+      "present_residence_since": 0,
+      "age_years": 0,
+      "existing_credits_count": 0,
+      "dependents_count": 0
+    },
+    "unexpected_categorical_values": {
+      "checking_account_status": [],
+      "credit_history": [],
+      "purpose": [],
+      "savings_account": [],
+      "employment_duration": [],
+      "personal_status_sex": [],
+      "other_debtors_guarantors": [],
+      "property": [],
+      "other_installment_plans": [],
+      "housing": [],
+      "job": [],
+      "telephone": [],
+      "foreign_worker": []
+    }
+  },
+  "numerical_mean_shift": {
+    "duration_months": {
+      "ref_mean": 21.049,
+      "cur_mean": 20.553
+    },
+    "credit_amount": {
+      "ref_mean": 3236.121,
+      "cur_mean": 3253.3
+    },
+    "installment_rate_pct": {
+      "ref_mean": 2.98,
+      "cur_mean": 3.093
+    },
+    "present_residence_since": {
+      "ref_mean": 2.826,
+      "cur_mean": 2.853
+    },
+    "age_years": {
+      "ref_mean": 35.403,
+      "cur_mean": 36.387
+    },
+    "existing_credits_count": {
+      "ref_mean": 1.414,
+      "cur_mean": 1.44
+    },
+    "dependents_count": {
+      "ref_mean": 1.163,
+      "cur_mean": 1.133
+    }
+  },
+  "feature_drift": [
+    {
+      "column": "duration_months",
+      "method": "K-S p_value",
+      "threshold": 0.05,
+      "score": 0.882872,
+      "drift_detected": false
+    },
+    {
+      "column": "credit_amount",
+      "method": "K-S p_value",
+      "threshold": 0.05,
+      "score": 0.862414,
+      "drift_detected": false
+    },
+    {
+      "column": "age_years",
+      "method": "K-S p_value",
+      "threshold": 0.05,
+      "score": 0.91349,
+      "drift_detected": false
+    },
+    {
+      "column": "predicted_prob_good",
+      "method": "K-S p_value",
+      "threshold": 0.05,
+      "score": 0.4408,
+      "drift_detected": false
+    },
+    {
+      "column": "checking_account_status",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.465946,
+      "drift_detected": false
+    },
+    {
+      "column": "credit_history",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.120739,
+      "drift_detected": false
+    },
+    {
+      "column": "purpose",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.293038,
+      "drift_detected": false
+    },
+    {
+      "column": "savings_account",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.002607,
+      "drift_detected": true
+    },
+    {
+      "column": "employment_duration",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.14984,
+      "drift_detected": false
+    },
+    {
+      "column": "installment_rate_pct",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.440549,
+      "drift_detected": false
+    },
+    {
+      "column": "personal_status_sex",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.93276,
+      "drift_detected": false
+    },
+    {
+      "column": "other_debtors_guarantors",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.226745,
+      "drift_detected": false
+    },
+    {
+      "column": "present_residence_since",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.320783,
+      "drift_detected": false
+    },
+    {
+      "column": "property",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.034787,
+      "drift_detected": true
+    },
+    {
+      "column": "other_installment_plans",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.845987,
+      "drift_detected": false
+    },
+    {
+      "column": "housing",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.839122,
+      "drift_detected": false
+    },
+    {
+      "column": "existing_credits_count",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.410139,
+      "drift_detected": false
+    },
+    {
+      "column": "job",
+      "method": "chi-square p_value",
+      "threshold": 0.05,
+      "score": 0.536601,
+      "drift_detected": false
+    },
+    {
+      "column": "dependents_count",
+      "method": "Z-test p_value",
+      "threshold": 0.05,
+      "score": 0.367872,
+      "drift_detected": false
+    },
+    {
+      "column": "telephone",
+      "method": "Z-test p_value",
+      "threshold": 0.05,
+      "score": 0.545953,
+      "drift_detected": false
+    },
+    {
+      "column": "foreign_worker",
+      "method": "Z-test p_value",
+      "threshold": 0.05,
+      "score": 0.953502,
+      "drift_detected": false
+    }
+  ],
+  "labeled_performance": {
+    "accuracy": 0.7467,
+    "precision": 0.7965,
+    "recall": 0.8571,
+    "f1_score": 0.8257,
+    "roc_auc": 0.8138,
+    "pr_auc": 0.9137,
+    "brier_score": 0.1575,
+    "log_loss": 0.4722,
+    "tn": 22,
+    "fp": 23,
+    "fn": 15,
+    "tp": 90,
+    "ece": 0.07164,
+    "overall_coverage": 0.72,
+    "human_review_rate": 0.28,
+    "auto_decision_accuracy": 0.8333
+  },
+  "evidently_html_report": "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\monitoring\\evidently_drift_report.html",
+  "monitoring_chart": "D:\\Projects\\Underwriting-Decision-Safety-Platform\\reports\\figures\\monitoring\\feature_and_prediction_drift.png"
+}

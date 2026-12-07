@@ -1,0 +1,4 @@
+model_name,method,val_brier_score,val_log_loss,val_ece,val_mce,val_roc_auc,val_pr_auc,val_accuracy,val_f1_score,prob_min,prob_mean,prob_max,artifact_path
+logistic_regression,uncalibrated,0.1654,0.5101,0.072808,0.244932,0.7719,0.866,0.7733,0.8496,0.1591,0.7058,0.987,D:\Projects\Underwriting-Decision-Safety-Platform\artifacts\models\calibrated\logistic_regression_uncalibrated.joblib
+logistic_regression,sigmoid,0.1658,0.5072,0.051571,0.240282,0.7757,0.8697,0.7733,0.8509,0.2331,0.7072,0.9713,D:\Projects\Underwriting-Decision-Safety-Platform\artifacts\models\calibrated\logistic_regression_sigmoid.joblib
+logistic_regression,isotonic,0.1662,0.7313,0.056005,0.161013,0.7768,0.8625,0.7467,0.8304,0.1267,0.706,1.0,D:\Projects\Underwriting-Decision-Safety-Platform\artifacts\models\calibrated\logistic_regression_isotonic.joblib
