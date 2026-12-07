@@ -1,5 +1,6 @@
 """API tests for Phase 12 FastAPI backend using TestClient."""
 
+import json
 import logging
 
 import pytest
@@ -53,9 +54,21 @@ def test_health_model_info_metrics_and_swagger_docs() -> None:
 
         metrics_resp = client.get("/metrics")
         assert metrics_resp.status_code == 200
-        metrics_body = metrics_resp.json()
+
+        def _reject_nonfinite(token: str) -> None:
+            raise ValueError(f"Non-standard JSON constant found: {token}")
+
+        metrics_body = json.loads(metrics_resp.text, parse_constant=_reject_nonfinite)
         assert metrics_body["model_version"] == "0.1.0"
         assert "reports" in metrics_body
+        assert "drift" in metrics_body["reports"]
+
+        ui_resp = client.get("/")
+        assert ui_resp.status_code == 200
+        assert "Underwriting Decision Safety Platform" in ui_resp.text
+        assert client.get("/static/styles.css").status_code == 200
+        assert client.get("/static/app.js").status_code == 200
+        assert client.get("/figures/decision/coverage_vs_quality_curve.png").status_code == 200
 
         docs_resp = client.get("/docs")
         assert docs_resp.status_code == 200

@@ -6,7 +6,9 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response, status
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes.inference import router as inference_router
 from app.api.routes.system import router as system_router
@@ -94,8 +96,40 @@ def create_app(
             content={"detail": str(exc)},
         )
 
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=[
+            "http://localhost:8000",
+            "http://127.0.0.1:8000",
+            "http://localhost:8501",
+            "http://127.0.0.1:8501",
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+        ],
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["*"],
+    )
+
     application.include_router(system_router)
     application.include_router(inference_router)
+
+    frontend_dir = resolved_service.root_dir / "app" / "frontend"
+    if frontend_dir.is_dir():
+        application.mount(
+            "/static", StaticFiles(directory=str(frontend_dir)), name="frontend-static"
+        )
+
+        @application.get("/", include_in_schema=False)
+        def serve_frontend() -> FileResponse:
+            """Serve the HTML/CSS/JS Underwriting Decision Safety web UI."""
+            return FileResponse(str(frontend_dir / "index.html"))
+
+    figures_dir = resolved_service.root_dir / "reports" / "figures"
+    if figures_dir.is_dir():
+        application.mount(
+            "/figures", StaticFiles(directory=str(figures_dir)), name="report-figures"
+        )
+
     return application
 
 

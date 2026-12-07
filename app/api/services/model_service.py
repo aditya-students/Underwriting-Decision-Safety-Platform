@@ -1,6 +1,7 @@
 """Inference, explanation, and policy-simulation service for the FastAPI backend."""
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -138,6 +139,17 @@ class UnderwritingModelService:
             self.app_cfg.project.version,
         )
 
+    @staticmethod
+    def _sanitize_json_value(value: Any) -> Any:
+        """Convert non-finite floats (NaN/Inf) to None for strict browser JSON parsing."""
+        if isinstance(value, float):
+            return value if math.isfinite(value) else None
+        if isinstance(value, dict):
+            return {k: UnderwritingModelService._sanitize_json_value(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [UnderwritingModelService._sanitize_json_value(item) for item in value]
+        return value
+
     def _load_report_metrics(self) -> dict[str, Any]:
         """Load JSON evaluation artifacts from reports/ without exposing raw rows."""
         reports_dir = self.root_dir / self.app_cfg.paths.reports_dir
@@ -153,12 +165,14 @@ class UnderwritingModelService:
             "fairness": "fairness_report.json",
             "final_test_evaluation": "final_test_evaluation.json",
             "model_card": "model_card.json",
+            "drift": "monitoring/drift_report.json",
         }
         loaded: dict[str, Any] = {}
         for key, filename in report_files.items():
             path = reports_dir / filename
             if path.is_file():
-                loaded[key] = json.loads(path.read_text(encoding="utf-8"))
+                raw = json.loads(path.read_text(encoding="utf-8"))
+                loaded[key] = self._sanitize_json_value(raw)
         return loaded
 
     def _ensure_loaded(self) -> None:

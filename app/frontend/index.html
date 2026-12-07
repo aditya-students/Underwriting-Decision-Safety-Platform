@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Underwriting Decision Safety Platform | Control Console</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">UDS</div>
+        <div>
+          <h1 class="brand-title">Decision Safety</h1>
+          <p class="brand-subtitle">Credit Risk Command</p>
+        </div>
+      </div>
+
+      <div class="status-card" id="backend-status-card">
+        <div class="status-row">
+          <span class="pulse-dot" id="status-dot"></span>
+          <span class="status-label" id="status-text">Connecting to API...</span>
+        </div>
+        <div class="status-meta" id="status-meta">Loading artifact telemetry</div>
+      </div>
+
+      <nav class="nav-list" id="nav-tabs" role="tablist">
+        <button class="nav-btn active" data-tab="overview" role="tab" aria-selected="true">
+          <span class="nav-index">01</span>
+          <span>Overview & Impact</span>
+        </button>
+        <button class="nav-btn" data-tab="triage" role="tab" aria-selected="false">
+          <span class="nav-index">02</span>
+          <span>Live Applicant Triage</span>
+        </button>
+        <button class="nav-btn" data-tab="simulator" role="tab" aria-selected="false">
+          <span class="nav-index">03</span>
+          <span>Policy & Cost Lab</span>
+        </button>
+        <button class="nav-btn" data-tab="models" role="tab" aria-selected="false">
+          <span class="nav-index">04</span>
+          <span>Models & Calibration</span>
+        </button>
+        <button class="nav-btn" data-tab="xai" role="tab" aria-selected="false">
+          <span class="nav-index">05</span>
+          <span>SHAP & Fairness</span>
+        </button>
+        <button class="nav-btn" data-tab="telemetry" role="tab" aria-selected="false">
+          <span class="nav-index">06</span>
+          <span>Data & Drift Monitor</span>
+        </button>
+        <button class="nav-btn" data-tab="gallery" role="tab" aria-selected="false">
+          <span class="nav-index">07</span>
+          <span>Figures & Model Card</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="ext-link" href="/docs" target="_blank" rel="noopener noreferrer">
+          OpenAPI Swagger (/docs)
+        </a>
+        <a class="ext-link" href="http://localhost:8501" target="_blank" rel="noopener noreferrer">
+          Streamlit Workbench (:8501)
+        </a>
+        <p class="seed-note" id="seed-meta">UCI Statlog #144 • Seed 42</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-column">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Educational ML Decision-Support Demonstration</p>
+          <h2 class="page-heading" id="page-title">Executive Decision Safety Overview</h2>
+        </div>
+        <div class="topbar-pills" id="topbar-pills">
+          <span class="pill pill-info" id="pill-model">Model: --</span>
+          <span class="pill pill-amber" id="pill-band">Review Band: --</span>
+        </div>
+      </header>
+
+      <div class="disclaimer-banner" role="note">
+        <strong>Research Scope Notice:</strong> Historical 1994 UCI German Credit benchmark (`1,000` records, Deutsche Marks). Decision costs (`5:1` asymmetry + hypothetical operational weights) are simulated educational assumptions, not financial loss estimates or legal compliance certifications.
+      </div>
+
+      <main class="content-area">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-panel active" id="tab-overview" role="tabpanel">
+          <div class="kpi-grid" id="overview-kpis"></div>
+
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Three-Way Routing Impact (Locked Held-Out Test, n = 150)</h3>
+                  <p class="panel-sub">Abstaining on uncertain gray-zone cases reduces false approvals while respecting review capacity</p>
+                </div>
+                <span class="badge badge-cyan">Zero Test Leakage</span>
+              </div>
+              <div id="routing-comparison-viz" class="svg-container"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Validation vs. Locked Test Alignment</h3>
+                  <p class="panel-sub">Standard 0.50 binary benchmark &amp; locked [0.45, 0.80] decision safety telemetry</p>
+                </div>
+                <span class="badge badge-emerald">Out-of-Sample Verified</span>
+              </div>
+              <div id="split-alignment-table" class="table-wrap"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>End-to-End Platform Architecture &amp; Pipeline Guarantees</h3>
+                <p class="panel-sub">Strict train/val/test isolation from ingestion to FastAPI serving</p>
+              </div>
+            </div>
+            <div class="pipeline-strip">
+              <div class="pipe-node">
+                <span class="pipe-step">01</span>
+                <strong>Immutable Raw Data</strong>
+                <span>1,000 × 21 • 0 Missing • SHA-256 Verified</span>
+              </div>
+              <div class="pipe-arrow" aria-hidden="true">-&gt;</div>
+              <div class="pipe-node">
+                <span class="pipe-step">02</span>
+                <strong>Leakage-Safe Prep</strong>
+                <span>700 / 150 / 150 Stratified • 66 Features</span>
+              </div>
+              <div class="pipe-arrow" aria-hidden="true">-&gt;</div>
+              <div class="pipe-node">
+                <span class="pipe-step">03</span>
+                <strong>Model Selection</strong>
+                <span>6 Models • L2 Logistic Regression Wins Val</span>
+              </div>
+              <div class="pipe-arrow" aria-hidden="true">-&gt;</div>
+              <div class="pipe-node">
+                <span class="pipe-step">04</span>
+                <strong>Calibration Audit</strong>
+                <span>Uncalibrated Brier 0.1654 • ECE Audited</span>
+              </div>
+              <div class="pipe-arrow" aria-hidden="true">-&gt;</div>
+              <div class="pipe-node">
+                <span class="pipe-step">05</span>
+                <strong>Safety Routing</strong>
+                <span>[0.45, 0.80] Band • SHAP &amp; Fairlearn Audited</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- TAB 2: LIVE APPLICANT TRIAGE & SHAP -->
+        <section class="tab-panel" id="tab-triage" role="tabpanel">
+          <div class="triage-layout">
+            <article class="panel triage-form-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Applicant Profile &amp; Policy Controls</h3>
+                  <p class="panel-sub">Submit 20 German Credit attributes directly to FastAPI <code>/predict</code> &amp; <code>/explain</code></p>
+                </div>
+              </div>
+
+              <div class="preset-bar">
+                <span class="preset-label">Quick Archetypes:</span>
+                <button type="button" class="chip-btn" data-preset="low_risk">Strong Low-Risk</button>
+                <button type="button" class="chip-btn" data-preset="borderline">Borderline (Review Band)</button>
+                <button type="button" class="chip-btn" data-preset="high_risk">High-Risk Profile</button>
+              </div>
+
+              <form id="triage-form" class="triage-form">
+                <div class="policy-override-row">
+                  <div class="field-group">
+                    <label for="triage-policy-select">Routing Policy Preset</label>
+                    <select id="triage-policy-select" name="policy_name">
+                      <option value="recommended_cost_optimal">recommended_cost_optimal [0.45, 0.80]</option>
+                      <option value="balanced">balanced [0.35, 0.80]</option>
+                      <option value="high_coverage">high_coverage [0.45, 0.70]</option>
+                      <option value="quality_first">quality_first [0.30, 0.85]</option>
+                      <option value="conservative">conservative [0.25, 0.88]</option>
+                    </select>
+                  </div>
+                  <div class="field-group action-align">
+                    <button type="submit" class="btn-primary" id="run-triage-btn">
+                      Evaluate &amp; Explain Applicant
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-sections">
+                  <div class="form-section-title">Primary Risk &amp; Loan Terms</div>
+                  <div class="fields-grid" id="fields-primary"></div>
+
+                  <div class="form-section-title">Financial Standing &amp; Collateral</div>
+                  <div class="fields-grid" id="fields-financial"></div>
+
+                  <div class="form-section-title">Demographics &amp; Household Context</div>
+                  <div class="fields-grid" id="fields-demographic"></div>
+                </div>
+              </form>
+            </article>
+
+            <div class="triage-results-col">
+              <article class="panel" id="triage-outcome-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Calibrated Decision Recommendation</h3>
+                    <p class="panel-sub" id="triage-threshold-note">Thresholds: [0.45, 0.80]</p>
+                  </div>
+                  <span class="decision-badge badge-neutral" id="triage-decision-badge">Awaiting Input</span>
+                </div>
+
+                <!-- Interactive Tri-Zone Probability Gauge -->
+                <div class="gauge-wrapper">
+                  <div class="gauge-labels">
+                    <span class="txt-coral">REJECT ZONE</span>
+                    <span class="txt-amber">HUMAN REVIEW BAND</span>
+                    <span class="txt-emerald">APPROVE ZONE</span>
+                  </div>
+                  <div class="gauge-track" id="gauge-track">
+                    <div class="gauge-zone zone-reject" id="zone-reject"></div>
+                    <div class="gauge-zone zone-review" id="zone-review"></div>
+                    <div class="gauge-zone zone-approve" id="zone-approve"></div>
+                    <div class="gauge-marker" id="gauge-marker" style="left: 50%">
+                      <div class="marker-pin"></div>
+                      <span class="marker-label" id="marker-label">0.500</span>
+                    </div>
+                  </div>
+                  <div class="gauge-ticks">
+                    <span>0.00</span>
+                    <span id="tick-reject">0.45</span>
+                    <span id="tick-approve">0.80</span>
+                    <span>1.00</span>
+                  </div>
+                </div>
+
+                <div class="mini-kpi-grid" id="triage-metrics-grid"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Live Local SHAP Attribution</h3>
+                    <p class="panel-sub" id="shap-local-sub">Per-applicant log-odds contribution drivers</p>
+                  </div>
+                  <span class="badge badge-cyan" id="shap-explainer-pill">LinearExplainer</span>
+                </div>
+                <div id="local-shap-chart" class="svg-container"></div>
+                <p class="footnote-warn" id="shap-local-disclaimer"></p>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Batch Triage Smoke Test (3 Archetypes)</h3>
+                    <p class="panel-sub">Calls <code>POST /predict/batch</code> on Low-Risk, Borderline, and High-Risk profiles simultaneously</p>
+                  </div>
+                  <button type="button" class="btn-secondary" id="run-batch-btn">Run Batch Check</button>
+                </div>
+                <div id="batch-result-box"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: POLICY & COST SIMULATOR -->
+        <section class="tab-panel" id="tab-simulator" role="tabpanel">
+          <div class="two-col-grid sim-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Interactive Abstention &amp; Cost Simulator</h3>
+                  <p class="panel-sub">Sweep thresholds and hypothetical costs live via <code>POST /decision-policy/evaluate</code></p>
+                </div>
+              </div>
+
+              <div class="sim-controls">
+                <div class="field-group">
+                  <label for="sim-split">Evaluation Split</label>
+                  <select id="sim-split">
+                    <option value="validation">Validation Split (n = 150)</option>
+                    <option value="test">Locked Held-Out Test Split (n = 150)</option>
+                  </select>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label for="sim-reject">Reject Threshold (P(good) &lt;=)</label>
+                    <span class="mono-val" id="val-sim-reject">0.45</span>
+                  </div>
+                  <input type="range" id="sim-reject" min="0.10" max="0.49" step="0.01" value="0.45" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label for="sim-approve">Approve Threshold (P(good) &gt;=)</label>
+                    <span class="mono-val" id="val-sim-approve">0.80</span>
+                  </div>
+                  <input type="range" id="sim-approve" min="0.51" max="0.95" step="0.01" value="0.80" />
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label for="sim-capacity">Max Human Review Capacity</label>
+                    <span class="mono-val" id="val-sim-capacity">40%</span>
+                  </div>
+                  <input type="range" id="sim-capacity" min="0.10" max="1.00" step="0.05" value="0.40" />
+                </div>
+
+                <div class="cost-inputs-grid">
+                  <div class="field-group">
+                    <label for="sim-fp-cost">FP Cost (Bad Approved)</label>
+                    <input type="number" id="sim-fp-cost" value="5.0" step="0.5" min="0" />
+                  </div>
+                  <div class="field-group">
+                    <label for="sim-fn-cost">FN Cost (Good Rejected)</label>
+                    <input type="number" id="sim-fn-cost" value="1.0" step="0.5" min="0" />
+                  </div>
+                  <div class="field-group">
+                    <label for="sim-rev-cost">Human Review Cost</label>
+                    <input type="number" id="sim-rev-cost" value="0.5" step="0.05" min="0" />
+                  </div>
+                  <div class="field-group">
+                    <label for="sim-auto-cost">Auto Ops Cost</label>
+                    <input type="number" id="sim-auto-cost" value="0.05" step="0.01" min="0" />
+                  </div>
+                </div>
+
+                <button type="button" class="btn-primary full-width" id="run-sim-btn">Simulate Policy</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Simulated Policy Outcomes</h3>
+                  <p class="panel-sub" id="sim-result-sub">Live breakdown against review budget</p>
+                </div>
+                <span class="badge" id="sim-capacity-badge">--</span>
+              </div>
+              <div class="mini-kpi-grid" id="sim-kpis"></div>
+              <div id="sim-breakdown-chart" class="svg-container"></div>
+              <p class="footnote-warn" id="sim-disclaimer"></p>
+            </article>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Named Abstention Policies (Validation Split)</h3>
+                  <p class="panel-sub">Coverage vs. automated accuracy &amp; false approval trade-offs</p>
+                </div>
+              </div>
+              <div id="named-policies-table" class="table-wrap"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Human Review Capacity Sensitivity</h3>
+                  <p class="panel-sub">Optimal (reject, approve) threshold shifts under staffing ceilings</p>
+                </div>
+              </div>
+              <div id="capacity-sensitivity-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 4: MODELS & CALIBRATION -->
+        <section class="tab-panel" id="tab-models" role="tabpanel">
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Model Suite Comparison (Validation Split, n = 150)</h3>
+                  <p class="panel-sub">Regularized L2 Logistic Regression beat tree ensembles out-of-sample</p>
+                </div>
+                <select id="model-metric-select" class="compact-select" aria-label="Choose model chart metric">
+                  <option value="val_roc_auc">Val ROC-AUC (Higher Better)</option>
+                  <option value="val_pr_auc">Val PR-AUC (Higher Better)</option>
+                  <option value="val_f1_score">Val F1 Score (Higher Better)</option>
+                  <option value="val_brier_score">Val Brier Score (Lower Better)</option>
+                  <option value="cv_best_roc_auc">5-Fold CV ROC-AUC</option>
+                </select>
+              </div>
+              <div id="model-bar-chart" class="svg-container"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Interactive Probability Reliability Diagram</h3>
+                  <p class="panel-sub">Empirical good frequency vs. predicted confidence bin midpoint</p>
+                </div>
+                <select id="cal-method-select" class="compact-select" aria-label="Choose calibration curve">
+                  <option value="uncalibrated">Uncalibrated (Selected)</option>
+                  <option value="sigmoid">Sigmoid / Platt Scaling</option>
+                  <option value="isotonic">Isotonic Regression</option>
+                </select>
+              </div>
+              <div id="reliability-chart" class="svg-container"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Baseline vs. Tuned Validation Leaderboard</h3>
+                <p class="panel-sub">5-fold stratified CV RandomizedSearchCV (n_iter = 20) deltas</p>
+              </div>
+            </div>
+            <div id="models-leaderboard-table" class="table-wrap"></div>
+          </article>
+
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Calibration Method Benchmark</h3>
+                  <p class="panel-sub">Selected by lowest validation Brier Score</p>
+                </div>
+              </div>
+              <div id="calibration-summary-table" class="table-wrap"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>ECE Binning Sensitivity Audit</h3>
+                  <p class="panel-sub">Demonstrating why Brier Score &amp; Log Loss must accompany ECE</p>
+                </div>
+              </div>
+              <div id="ece-sensitivity-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 5: SHAP & FAIRNESS AUDIT -->
+        <section class="tab-panel" id="tab-xai" role="tabpanel">
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Top 15 Global SHAP Features (LinearExplainer)</h3>
+                  <p class="panel-sub">Mean |SHAP| magnitude across validation records (n = 150)</p>
+                </div>
+              </div>
+              <div id="global-shap-chart" class="svg-container"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Boundary Case Audit (Validation Row #25)</h3>
+                  <p class="panel-sub">Conflicting financial drivers yield P(good) = 0.5448 -&gt; HUMAN_REVIEW</p>
+                </div>
+                <span class="badge badge-amber">Deferred Case</span>
+              </div>
+              <div id="boundary-shap-chart" class="svg-container"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Fairlearn Subgroup Disparity Summary (min_subgroup_size = 30)</h3>
+                <p class="panel-sub">Exploratory statistical diagnostics highlighting small-sample variance warnings</p>
+              </div>
+            </div>
+            <div id="fairness-disparity-cards" class="disparity-grid"></div>
+            <div id="fairness-subgroup-table" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- TAB 6: DATA & DRIFT TELEMETRY -->
+        <section class="tab-panel" id="tab-telemetry" role="tabpanel">
+          <div class="kpi-grid" id="drift-kpis"></div>
+
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Evidently Offline Batch Drift (21 Monitored Columns)</h3>
+                  <p class="panel-sub">Reference (Train n = 700) vs. Held-Out Batch (n = 150) • Alpha = 0.05</p>
+                </div>
+                <span class="badge badge-emerald" id="drift-status-badge">Dataset Drift: False</span>
+              </div>
+              <div id="drift-table" class="table-wrap"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Dataset Quality &amp; Numerical Distribution Profile</h3>
+                  <p class="panel-sub">Schema checks, Tukey IQR tails &amp; Mann-Whitney U significance</p>
+                </div>
+              </div>
+              <div id="eda-stats-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 7: VISUAL FIGURE GALLERY & MODEL CARD -->
+        <section class="tab-panel" id="tab-gallery" role="tabpanel">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Generated Analytical Figures Gallery</h3>
+                <p class="panel-sub">High-resolution Matplotlib/Seaborn &amp; SHAP artifacts served directly from <code>/figures</code></p>
+              </div>
+              <div class="filter-pills" id="gallery-filters">
+                <button type="button" class="chip-btn active" data-cat="all">All</button>
+                <button type="button" class="chip-btn" data-cat="decision">Decision Safety</button>
+                <button type="button" class="chip-btn" data-cat="models">Models</button>
+                <button type="button" class="chip-btn" data-cat="calibration">Calibration</button>
+                <button type="button" class="chip-btn" data-cat="explainability">SHAP</button>
+                <button type="button" class="chip-btn" data-cat="fairness">Fairness</button>
+                <button type="button" class="chip-btn" data-cat="eda">EDA</button>
+                <button type="button" class="chip-btn" data-cat="monitoring">Monitoring</button>
+              </div>
+            </div>
+            <div class="gallery-grid" id="figure-gallery-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Formal Model Card, Provenance &amp; Known Limitations</h3>
+                <p class="panel-sub" id="model-card-meta">Governance checklist &amp; responsible ML boundaries</p>
+              </div>
+            </div>
+            <div class="two-col-grid" id="model-card-body"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Gallery Charts -->
+  <div class="lightbox" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightbox-close-bg"></div>
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <strong id="lightbox-title">Figure Preview</strong>
+        <button type="button" class="btn-secondary" id="lightbox-close-btn">Close</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Expanded analytical chart" />
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
