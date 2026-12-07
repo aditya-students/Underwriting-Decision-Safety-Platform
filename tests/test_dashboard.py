@@ -1,6 +1,8 @@
 """Tests for Phase 13 Streamlit dashboard, API client, and frontend decoupling."""
 
 import ast
+import subprocess
+import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -191,3 +193,21 @@ def test_streamlit_apptest_renders_sections_without_exception() -> None:
             assert not at.exception
             at.button[0].click().run()
             assert not at.exception
+
+
+def test_streamlit_entrypoint_imports_app_without_repo_root_on_sys_path(tmp_path: Path) -> None:
+    """Running streamlit_app.py directly must resolve project root without PYTHONPATH."""
+    script_path = get_project_root() / "app" / "dashboard" / "streamlit_app.py"
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            f"import runpy; ns = runpy.run_path({str(script_path)!r}); assert 'NAVIGATION_SECTIONS' in ns",
+        ],
+        cwd=str(tmp_path),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, f"Standalone import failed: {result.stderr}"

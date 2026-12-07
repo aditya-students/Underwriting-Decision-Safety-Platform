@@ -1,12 +1,18 @@
 """Main Streamlit application for the Underwriting Decision Safety Platform."""
 
 import os
+import sys
+from pathlib import Path
 
 import streamlit as st
 
-from app.dashboard.api_client import ApiClientError, UnderwritingApiClient
-from app.dashboard.components.ui import inject_dashboard_styles
-from app.dashboard.pages.analytics_pages import (
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
+
+from app.dashboard.api_client import ApiClientError, UnderwritingApiClient  # noqa: E402
+from app.dashboard.components.ui import inject_dashboard_styles  # noqa: E402
+from app.dashboard.pages.analytics_pages import (  # noqa: E402
     render_coverage_vs_quality,
     render_dataset_explorer,
     render_model_comparison,
@@ -14,7 +20,7 @@ from app.dashboard.pages.analytics_pages import (
     render_overview,
     render_probability_calibration,
 )
-from app.dashboard.pages.safety_and_ops_pages import (
+from app.dashboard.pages.safety_and_ops_pages import (  # noqa: E402
     render_cost_optimization,
     render_data_quality,
     render_decision_policy_simulator,
@@ -23,7 +29,7 @@ from app.dashboard.pages.safety_and_ops_pages import (
     render_model_information,
     render_shap_explainability,
 )
-from app.dashboard.pages.triage_page import render_applicant_triage_demo
+from app.dashboard.pages.triage_page import render_applicant_triage_demo  # noqa: E402
 
 NAVIGATION_SECTIONS = [
     "Overview",
